@@ -23,10 +23,11 @@ export async function save(place: Place) {
     if (saved) {
         saved.name = place.name
         saved.description = place.description
+        saved.photoUri = place.photoUri
     } else {
         places.push(place)
     }
-    
+
     await persist(places)
 }
 
